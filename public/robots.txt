@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fonteconomia.com.br/sitemap-index.xml
+Sitemap: https://lucasfont.github.io/sitemap-index.xml

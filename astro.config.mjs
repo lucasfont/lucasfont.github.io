@@ -5,6 +5,6 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   // base: '/'
-  site: 'https://fonteconomia.com.br',
+  site: 'https://lucasfont.github.io',
   integrations: [sitemap()]
 });

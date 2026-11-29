@@ -1,4 +1,4 @@
-# fonteconomia.com.br
+# lucasfont.github.io
 
 Portfolio of Lucas Font, an economist focused on FinOps.
 
@@ -20,7 +20,7 @@ Copy `src/content/work/_template.md` to a new file in the same folder, without t
 
 ## Deployment
 
-Every push to `main` type-checks, builds and deploys to GitHub Pages (`.github/workflows/ci.yaml`). The custom domain is configured in the repository settings under **Pages**, not with a `CNAME` file.
+Every push to `main` type-checks, builds and deploys to GitHub Pages (`.github/workflows/ci.yaml`). To be served at https://lucasfont.github.io, the repository must be named `lucasfont.github.io` and belong to the `lucasfont` GitHub account, with **Settings → Pages → Source** set to **GitHub Actions**.
 
 ## License
 

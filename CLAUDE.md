@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Portfolio site of Lucas Font, an economist focused on FinOps (https://fonteconomia.com.br), built with Astro as a fully static site. No UI framework: everything is `.astro` components plus vanilla TypeScript in `<script>` tags and Web Components.
+Portfolio site of Lucas Font, an economist focused on FinOps (https://lucasfont.github.io), built with Astro as a fully static site. No UI framework: everything is `.astro` components plus vanilla TypeScript in `<script>` tags and Web Components.
 
 ## Commands
 
