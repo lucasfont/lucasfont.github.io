@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const calLink = 'lucas-lpym4b/get-15min-with-me';
+---
+
+<Layout title="Contact | Lucas Font" description="Book a 15-minute call with Lucas Font, an economist focused on FinOps.">
+  <div class="contact-page">
+    <h1 class="heading">Book a 15-minute call</h1>
+    <div class="cal-embed" id="my-cal-inline-15min"></div>
+  </div>
+
+  <script is:inline define:vars={{ calLink }}>
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init", "15min", { origin: "https://app.cal.com" });
+    Cal.config = Cal.config || {};
+    Cal.config.forwardQueryParams = true;
+
+    // Match the calendar to the site's current light/dark theme.
+    const getTheme = () => document.documentElement.classList.contains('theme-dark') ? 'dark' : 'light';
+    let calTheme;
+
+    const renderCalendar = () => {
+      calTheme = getTheme();
+      document.querySelector('#my-cal-inline-15min').replaceChildren();
+
+      Cal.ns["15min"]("inline", {
+        elementOrSelector: "#my-cal-inline-15min",
+        config: { "layout": "month_view", "useSlotsViewOnSmallScreen": "true", "theme": calTheme },
+        calLink,
+      });
+
+      Cal.ns["15min"]("ui", { "theme": calTheme, "hideEventTypeDetails": false, "layout": "month_view" });
+    };
+
+    renderCalendar();
+
+    // Cal.com ignores theme changes after loading, so reload the calendar when the site theme changes.
+    new MutationObserver(() => {
+      if (getTheme() !== calTheme) renderCalendar();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  </script>
+</Layout>
+
+<style>
+  .contact-page {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+
+  .heading {
+    font-size: var(--text-xl);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    color: var(--gray-0);
+  }
+
+  .cal-embed {
+    width: 100%;
+    min-height: 500px;
+  }
+
+  @media (min-width: 768px) {
+    .heading { font-size: var(--text-2xl); }
+  }
+</style>
