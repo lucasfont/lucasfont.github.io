@@ -1,6 +1,6 @@
 # fonteconomia.com.br
 
-Portfolio of Lucas Font, an economist focused on FinOps, for https://fonteconomia.com.br.
+Portfolio of Lucas Font, an economist focused on FinOps.
 
 Built with [Astro](https://astro.build) as a fully static site, with no UI framework.
 
